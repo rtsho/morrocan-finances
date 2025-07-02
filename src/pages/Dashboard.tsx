@@ -43,7 +43,7 @@ const Dashboard: React.FC = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-primary-500/10 to-secondary-500/10 rounded-3xl blur-3xl"></div>
         <div className="relative z-10 py-12">
           <div className="flex items-center justify-center mb-6">
-            <div className="p-4 rounded-2xl bg-gradient-to-br from-primary-500 to-secondary-500 shadow-2xl shadow-primary-500/25">
+            <div className="p-4 rounded-2xl gradient-moroccan shadow-2xl shadow-primary-500/25">
               <Sparkles className="w-8 h-8 text-white" />
             </div>
           </div>
@@ -65,7 +65,7 @@ const Dashboard: React.FC = () => {
           changePercent={marketData.masi.changePercent}
           suffix="points"
           icon={<TrendingUp className="w-6 h-6 text-white" />}
-          gradient="bg-gradient-to-br from-primary-500 to-primary-600"
+          gradient="gradient-red"
         />
         
         <MarketCard
@@ -73,7 +73,7 @@ const Dashboard: React.FC = () => {
           value={marketData.centralBankRate.value.toFixed(2)}
           suffix="%"
           icon={<BarChart3 className="w-6 h-6 text-white" />}
-          gradient="bg-gradient-to-br from-secondary-500 to-secondary-600"
+          gradient="gradient-green"
         />
         
         <MarketCard
@@ -83,14 +83,14 @@ const Dashboard: React.FC = () => {
           changePercent={marketData.goldPrice.changePercent}
           suffix="MAD"
           icon={<Coins className="w-6 h-6 text-white" />}
-          gradient="bg-gradient-to-br from-accent-500 to-accent-600"
+          gradient="gradient-accent"
         />
       </div>
 
       {/* Top Gainers */}
       <div className="animate-slide-up">
         <div className="flex items-center space-x-3 mb-8">
-          <div className="p-2 rounded-xl bg-gradient-to-br from-accent-500 to-accent-600">
+          <div className="p-2 rounded-xl gradient-green">
             <TrendingUp className="w-5 h-5 text-white" />
           </div>
           <h2 className="text-3xl font-bold text-neutral-900">Top Gainers</h2>
@@ -106,7 +106,7 @@ const Dashboard: React.FC = () => {
       <div className="animate-slide-up">
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center space-x-3">
-            <div className="p-2 rounded-xl bg-gradient-to-br from-primary-500 to-secondary-500">
+            <div className="p-2 rounded-xl gradient-moroccan">
               <BarChart3 className="w-5 h-5 text-white" />
             </div>
             <h2 className="text-3xl font-bold text-neutral-900">Valeurs Mobilières</h2>

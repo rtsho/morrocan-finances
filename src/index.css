@@ -11,20 +11,24 @@
 }
 
 @layer utilities {
-  .gradient-primary {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  .gradient-moroccan {
+    background: linear-gradient(135deg, #e50011 0%, #17a376 100%);
   }
   
-  .gradient-secondary {
-    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  .gradient-moroccan-reverse {
+    background: linear-gradient(135deg, #17a376 0%, #e50011 100%);
   }
   
-  .gradient-success {
-    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  .gradient-red {
+    background: linear-gradient(135deg, #e50011 0%, #cc000f 100%);
   }
   
-  .gradient-warning {
-    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  .gradient-green {
+    background: linear-gradient(135deg, #17a376 0%, #15926a 100%);
+  }
+  
+  .gradient-accent {
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
   }
   
   .glass-effect {
@@ -39,6 +43,6 @@
   
   .card-hover:hover {
     transform: translateY(-4px);
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 20px 25px -5px rgba(229, 0, 17, 0.1), 0 10px 10px -5px rgba(23, 163, 118, 0.04);
   }
 }

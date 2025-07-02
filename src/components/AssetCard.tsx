@@ -62,7 +62,7 @@ const AssetCard: React.FC<AssetCardProps> = ({
             {showBuyButton && onBuy && (
               <button
                 onClick={() => onBuy(asset)}
-                className="p-2 rounded-xl bg-gradient-to-r from-accent-400 to-accent-500 border-2 border-accent-400 text-white hover:shadow-lg hover:shadow-accent-400/25 transition-all duration-200 transform hover:scale-110"
+                className="p-2 rounded-xl gradient-green border-2 border-secondary-400 text-white hover:shadow-lg hover:shadow-secondary-400/25 transition-all duration-200 transform hover:scale-110"
               >
                 <Plus className="w-4 h-4" />
               </button>
@@ -80,9 +80,9 @@ const AssetCard: React.FC<AssetCardProps> = ({
           
           <div className={`flex items-center space-x-2 px-3 py-2 rounded-xl ${
             isPositive 
-              ? 'bg-accent-50 text-accent-700' 
+              ? 'bg-secondary-50 text-secondary-700' 
               : isNegative 
-              ? 'bg-red-50 text-red-700' 
+              ? 'bg-primary-50 text-primary-700' 
               : 'bg-neutral-100 text-neutral-700'
           }`}>
             {isPositive && <TrendingUp className="w-4 h-4" />}
