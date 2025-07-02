@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BarChart3, Coins, TrendingUp, Search } from 'lucide-react';
+import { BarChart3, Coins, TrendingUp, Search, Sparkles } from 'lucide-react';
 import MarketCard from '../components/MarketCard';
 import AssetCard from '../components/AssetCard';
 import { mockMarketData, mockAssets } from '../lib/mockData';
@@ -37,19 +37,27 @@ const Dashboard: React.FC = () => {
     .slice(0, 3);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-12 animate-fade-in">
       {/* Hero Section */}
-      <div className="text-center">
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">
-          Marchés Financiers Marocains
-        </h1>
-        <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-          Suivez les indices boursiers, les taux d'intérêt et les prix de l'or en temps réel
-        </p>
+      <div className="text-center relative">
+        <div className="absolute inset-0 bg-gradient-to-r from-primary-500/10 to-secondary-500/10 rounded-3xl blur-3xl"></div>
+        <div className="relative z-10 py-12">
+          <div className="flex items-center justify-center mb-6">
+            <div className="p-4 rounded-2xl bg-gradient-to-br from-primary-500 to-secondary-500 shadow-2xl shadow-primary-500/25">
+              <Sparkles className="w-8 h-8 text-white" />
+            </div>
+          </div>
+          <h1 className="text-5xl font-bold bg-gradient-to-r from-primary-600 via-secondary-600 to-accent-600 bg-clip-text text-transparent mb-6">
+            Marchés Financiers Marocains
+          </h1>
+          <p className="text-xl text-neutral-600 max-w-3xl mx-auto leading-relaxed">
+            Suivez les indices boursiers, les taux d'intérêt et les prix de l'or en temps réel avec une interface moderne et intuitive
+          </p>
+        </div>
       </div>
 
       {/* Market Overview */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         <MarketCard
           title="Indice MASI"
           value={marketData.masi.value.toLocaleString('fr-FR', { maximumFractionDigits: 2 })}
@@ -57,7 +65,7 @@ const Dashboard: React.FC = () => {
           changePercent={marketData.masi.changePercent}
           suffix="points"
           icon={<TrendingUp className="w-6 h-6 text-white" />}
-          color="bg-red-600"
+          gradient="bg-gradient-to-br from-primary-500 to-primary-600"
         />
         
         <MarketCard
@@ -65,7 +73,7 @@ const Dashboard: React.FC = () => {
           value={marketData.centralBankRate.value.toFixed(2)}
           suffix="%"
           icon={<BarChart3 className="w-6 h-6 text-white" />}
-          color="bg-blue-600"
+          gradient="bg-gradient-to-br from-secondary-500 to-secondary-600"
         />
         
         <MarketCard
@@ -75,13 +83,18 @@ const Dashboard: React.FC = () => {
           changePercent={marketData.goldPrice.changePercent}
           suffix="MAD"
           icon={<Coins className="w-6 h-6 text-white" />}
-          color="bg-yellow-600"
+          gradient="bg-gradient-to-br from-accent-500 to-accent-600"
         />
       </div>
 
       {/* Top Gainers */}
-      <div>
-        <h2 className="text-2xl font-bold text-gray-900 mb-6">Top Gainers</h2>
+      <div className="animate-slide-up">
+        <div className="flex items-center space-x-3 mb-8">
+          <div className="p-2 rounded-xl bg-gradient-to-br from-accent-500 to-accent-600">
+            <TrendingUp className="w-5 h-5 text-white" />
+          </div>
+          <h2 className="text-3xl font-bold text-neutral-900">Top Gainers</h2>
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {topGainers.map(asset => (
             <AssetCard key={asset.id} asset={asset} />
@@ -90,17 +103,22 @@ const Dashboard: React.FC = () => {
       </div>
 
       {/* Asset Search */}
-      <div>
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-bold text-gray-900">Valeurs Mobilières</h2>
+      <div className="animate-slide-up">
+        <div className="flex items-center justify-between mb-8">
+          <div className="flex items-center space-x-3">
+            <div className="p-2 rounded-xl bg-gradient-to-br from-primary-500 to-secondary-500">
+              <BarChart3 className="w-5 h-5 text-white" />
+            </div>
+            <h2 className="text-3xl font-bold text-neutral-900">Valeurs Mobilières</h2>
+          </div>
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-neutral-400" />
             <input
               type="text"
               placeholder="Rechercher une valeur..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
+              className="pl-12 pr-6 py-3 bg-white/70 backdrop-blur-sm border border-white/20 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent shadow-lg text-neutral-900 placeholder-neutral-500 font-medium"
             />
           </div>
         </div>
