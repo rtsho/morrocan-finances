@@ -26,7 +26,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-8">
               <Link to="/" className="flex items-center space-x-3 group">
-                <div className="p-2 rounded-xl bg-gradient-to-br from-primary-500 to-secondary-500 group-hover:scale-110 transition-transform duration-200">
+                <div className="p-2 rounded-xl gradient-moroccan group-hover:scale-110 transition-transform duration-200 shadow-lg">
                   <BarChart3 className="w-6 h-6 text-white" />
                 </div>
                 <span className="text-xl font-bold bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent">
@@ -39,7 +39,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                   to="/"
                   className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
                     isActive('/') 
-                      ? 'bg-gradient-to-r from-primary-500 to-primary-600 text-white shadow-lg shadow-primary-500/25' 
+                      ? 'gradient-red text-white shadow-lg shadow-primary-500/25' 
                       : 'text-neutral-600 hover:text-primary-600 hover:bg-primary-50'
                   }`}
                 >
@@ -53,7 +53,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                       to="/watchlist"
                       className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
                         isActive('/watchlist') 
-                          ? 'bg-gradient-to-r from-secondary-500 to-secondary-600 text-white shadow-lg shadow-secondary-500/25' 
+                          ? 'gradient-green text-white shadow-lg shadow-secondary-500/25' 
                           : 'text-neutral-600 hover:text-secondary-600 hover:bg-secondary-50'
                       }`}
                     >
@@ -65,7 +65,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                       to="/portfolio"
                       className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
                         isActive('/portfolio') 
-                          ? 'bg-gradient-to-r from-accent-500 to-accent-600 text-white shadow-lg shadow-accent-500/25' 
+                          ? 'gradient-accent text-white shadow-lg shadow-accent-500/25' 
                           : 'text-neutral-600 hover:text-accent-600 hover:bg-accent-50'
                       }`}
                     >
@@ -95,7 +95,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
               ) : (
                 <Link
                   to="/auth"
-                  className="bg-gradient-to-r from-primary-500 to-secondary-500 text-white px-6 py-2 rounded-xl text-sm font-medium hover:shadow-lg hover:shadow-primary-500/25 transition-all duration-200 transform hover:scale-105"
+                  className="gradient-moroccan text-white px-6 py-2 rounded-xl text-sm font-medium hover:shadow-lg hover:shadow-primary-500/25 transition-all duration-200 transform hover:scale-105"
                 >
                   Connexion
                 </Link>

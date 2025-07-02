@@ -45,9 +45,9 @@ const MarketCard: React.FC<MarketCardProps> = ({
           {change && changePercent !== undefined && (
             <div className={`flex items-center space-x-2 px-3 py-2 rounded-xl ${
               isPositive 
-                ? 'bg-accent-50 text-accent-700' 
+                ? 'bg-secondary-50 text-secondary-700' 
                 : isNegative 
-                ? 'bg-red-50 text-red-700' 
+                ? 'bg-primary-50 text-primary-700' 
                 : 'bg-neutral-100 text-neutral-700'
             }`}>
               {isPositive && <TrendingUp className="w-4 h-4" />}
