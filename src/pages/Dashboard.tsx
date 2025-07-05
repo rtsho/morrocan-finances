@@ -41,14 +41,14 @@ const Dashboard: React.FC = () => {
     <div className="space-y-12 animate-fade-in">
       {/* Hero Section */}
       <div className="text-center relative">
-        <div className="absolute inset-0 bg-gradient-to-r from-primary-500/10 to-secondary-500/10 rounded-3xl blur-3xl"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-primary-500/5 to-secondary-500/5 rounded-3xl blur-3xl"></div>
         <div className="relative z-10 py-12">
           <div className="flex items-center justify-center mb-6">
-            <div className="p-4 rounded-2xl gradient-moroccan shadow-2xl shadow-primary-500/25">
+            <div className="p-4 rounded-2xl gradient-hero shadow-xl">
               <Sparkles className="w-8 h-8 text-white" />
             </div>
           </div>
-          <h1 className="text-5xl font-bold bg-gradient-to-r from-primary-600 via-secondary-600 to-accent-600 bg-clip-text text-transparent mb-6">
+          <h1 className="text-5xl font-bold gradient-text mb-6">
             Marchés Financiers Marocains
           </h1>
           <p className="text-xl text-neutral-600 max-w-3xl mx-auto leading-relaxed">
@@ -66,7 +66,7 @@ const Dashboard: React.FC = () => {
           changePercent={marketData.masi.changePercent}
           suffix="points"
           icon={<TrendingUp className="w-6 h-6 text-white" />}
-          gradient="gradient-red"
+          gradient="bg-primary-500"
         />
         
         <MarketCard
@@ -74,7 +74,7 @@ const Dashboard: React.FC = () => {
           value={marketData.centralBankRate.value.toFixed(2)}
           suffix="%"
           icon={<BarChart3 className="w-6 h-6 text-white" />}
-          gradient="gradient-green"
+          gradient="bg-secondary-500"
         />
         
         <MarketCard
@@ -84,14 +84,14 @@ const Dashboard: React.FC = () => {
           changePercent={marketData.goldPrice.changePercent}
           suffix="MAD"
           icon={<Coins className="w-6 h-6 text-white" />}
-          gradient="gradient-accent"
+          gradient="bg-accent-500"
         />
       </div>
 
       {/* Top Gainers */}
       <div className="animate-slide-up">
         <div className="flex items-center space-x-3 mb-8">
-          <div className="p-2 rounded-xl gradient-green">
+          <div className="p-2 rounded-xl bg-success-500">
             <TrendingUp className="w-5 h-5 text-white" />
           </div>
           <h2 className="text-3xl font-bold text-neutral-900">Top Gainers</h2>
@@ -107,24 +107,22 @@ const Dashboard: React.FC = () => {
       <div className="animate-slide-up">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-8">
           <div className="flex items-center space-x-3">
-            <div className="p-2 rounded-xl gradient-moroccan">
+            <div className="p-2 rounded-xl bg-primary-500">
               <BarChart3 className="w-5 h-5 text-white" />
             </div>
             <h2 className="text-3xl font-bold text-neutral-900">Valeurs Mobilières</h2>
           </div>
           
-          {/* Enhanced Search Bar */}
-          <div className="relative group">
-            <div className={`absolute inset-0 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-2xl blur-lg opacity-0 group-hover:opacity-20 transition-opacity duration-300 ${searchFocused ? 'opacity-30' : ''}`}></div>
-            
-            <div className={`relative bg-white/90 backdrop-blur-xl rounded-2xl border-2 transition-all duration-300 shadow-lg ${
+          {/* Clean Search Bar */}
+          <div className="relative group max-w-md w-full lg:w-auto">
+            <div className={`relative glass-effect rounded-xl border-2 transition-all duration-300 shadow-md ${
               searchFocused 
-                ? 'border-primary-400 shadow-2xl shadow-primary-500/25 scale-105' 
-                : 'border-white/30 hover:border-primary-300 hover:shadow-xl'
+                ? 'border-primary-400 shadow-lg ring-4 ring-primary-100' 
+                : 'border-white/30 hover:border-primary-300'
             }`}>
               <div className="flex items-center">
-                <div className={`p-4 rounded-l-2xl transition-all duration-300 ${
-                  searchFocused ? 'gradient-moroccan' : 'bg-neutral-100'
+                <div className={`p-3 rounded-l-xl transition-all duration-300 ${
+                  searchFocused ? 'bg-primary-500' : 'bg-neutral-100'
                 }`}>
                   <Search className={`w-5 h-5 transition-colors duration-300 ${
                     searchFocused ? 'text-white' : 'text-neutral-500'
@@ -138,7 +136,7 @@ const Dashboard: React.FC = () => {
                   onChange={(e) => setSearchTerm(e.target.value)}
                   onFocus={() => setSearchFocused(true)}
                   onBlur={() => setSearchFocused(false)}
-                  className="flex-1 px-4 py-4 bg-transparent text-neutral-900 placeholder-neutral-500 font-medium text-lg focus:outline-none"
+                  className="flex-1 px-4 py-3 bg-transparent text-neutral-900 placeholder-neutral-500 font-medium focus:outline-none"
                 />
                 
                 {searchTerm && (
@@ -157,7 +155,7 @@ const Dashboard: React.FC = () => {
                 </div>
               </div>
               
-              {/* Search suggestions/results count */}
+              {/* Search results count */}
               {searchTerm && (
                 <div className="px-6 pb-3">
                   <p className="text-sm text-neutral-600">
@@ -167,16 +165,16 @@ const Dashboard: React.FC = () => {
               )}
             </div>
             
-            {/* Floating search tips */}
+            {/* Search suggestions */}
             {searchFocused && !searchTerm && (
-              <div className="absolute top-full left-0 right-0 mt-2 bg-white/95 backdrop-blur-xl rounded-xl border border-white/20 shadow-xl p-4 z-50">
+              <div className="absolute top-full left-0 right-0 mt-2 glass-effect rounded-xl border border-white/20 shadow-xl p-4 z-50">
                 <p className="text-sm text-neutral-600 mb-2 font-medium">Recherche rapide :</p>
                 <div className="flex flex-wrap gap-2">
                   {['ATW', 'IAM', 'BCP', 'OPCVM'].map((term) => (
                     <button
                       key={term}
                       onClick={() => setSearchTerm(term)}
-                      className="px-3 py-1 bg-gradient-to-r from-primary-50 to-secondary-50 text-primary-700 rounded-lg text-sm font-medium hover:from-primary-100 hover:to-secondary-100 transition-all duration-200"
+                      className="px-3 py-1 bg-primary-50 text-primary-700 rounded-lg text-sm font-medium hover:bg-primary-100 transition-all duration-200"
                     >
                       {term}
                     </button>
@@ -206,7 +204,7 @@ const Dashboard: React.FC = () => {
             </p>
             <button
               onClick={() => setSearchTerm('')}
-              className="text-primary-600 hover:text-secondary-600 font-medium"
+              className="text-primary-600 hover:text-primary-700 font-medium"
             >
               Effacer la recherche
             </button>
