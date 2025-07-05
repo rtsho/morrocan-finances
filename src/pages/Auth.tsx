@@ -33,15 +33,15 @@ const Auth: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-neutral-50 to-primary-50/20 relative overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-stone-50 to-neutral-100 relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute inset-0">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary-500/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary-500/10 rounded-full blur-3xl"></div>
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary-500/8 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary-500/8 rounded-full blur-3xl"></div>
       </div>
       
       <div className="relative z-10 max-w-md w-full mx-4">
-        <div className="glass-effect rounded-3xl shadow-2xl border border-white/20 p-8">
+        <div className="glass-effect rounded-3xl shadow-2xl border border-white/40 p-8">
           <div className="text-center mb-8">
             <div className="flex items-center justify-center mb-6">
               <div className="p-4 rounded-2xl gradient-hero shadow-2xl">
@@ -51,7 +51,7 @@ const Auth: React.FC = () => {
             <h2 className="text-3xl font-bold gradient-text mb-2">
               {isLogin ? 'Connexion' : 'Inscription'}
             </h2>
-            <p className="text-neutral-600 leading-relaxed">
+            <p className="text-neutral-700 leading-relaxed">
               {isLogin 
                 ? 'Accédez à votre liste de suivi et portefeuille'
                 : 'Créez votre compte pour commencer'
@@ -72,7 +72,7 @@ const Auth: React.FC = () => {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3 glass-effect border border-white/20 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 shadow-md text-neutral-900 placeholder-neutral-500"
+                  className="w-full pl-12 pr-4 py-3 glass-effect border border-white/30 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 shadow-md text-neutral-900 placeholder-neutral-500 transition-all duration-200"
                   placeholder="votre@email.com"
                 />
               </div>
@@ -90,14 +90,14 @@ const Auth: React.FC = () => {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3 glass-effect border border-white/20 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 shadow-md text-neutral-900 placeholder-neutral-500"
+                  className="w-full pl-12 pr-4 py-3 glass-effect border border-white/30 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 shadow-md text-neutral-900 placeholder-neutral-500 transition-all duration-200"
                   placeholder="••••••••"
                 />
               </div>
             </div>
 
             {error && (
-              <div className="bg-danger-50 border border-danger-200 text-danger-700 px-4 py-3 rounded-xl text-sm font-medium">
+              <div className="bg-danger-50 border border-danger-200 text-danger-700 px-4 py-3 rounded-xl text-sm font-semibold shadow-sm">
                 {error}
               </div>
             )}
@@ -105,7 +105,7 @@ const Auth: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-primary-500 hover:bg-primary-600 text-white py-3 px-4 rounded-xl font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 shadow-md hover:shadow-lg"
+              className="w-full btn-primary py-3 px-4 rounded-xl font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? 'Chargement...' : (isLogin ? 'Se connecter' : "S'inscrire")}
             </button>
