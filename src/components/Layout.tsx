@@ -20,13 +20,13 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-neutral-50 to-primary-50/20">
-      <nav className="glass-effect shadow-sm border-b border-white/20 sticky top-0 z-50">
+    <div className="min-h-screen bg-gradient-to-br from-stone-50 to-neutral-100">
+      <nav className="glass-effect shadow-sm border-b border-white/30 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-8">
               <Link to="/" className="flex items-center space-x-3 group">
-                <div className="p-2 rounded-xl bg-primary-500 group-hover:bg-primary-600 transition-colors duration-200 shadow-md">
+                <div className="p-2 rounded-xl gradient-hero group-hover:scale-105 transition-transform duration-200 shadow-lg">
                   <BarChart3 className="w-6 h-6 text-white" />
                 </div>
                 <span className="text-xl font-bold gradient-text">
@@ -37,10 +37,10 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
               <div className="hidden md:flex space-x-1">
                 <Link
                   to="/"
-                  className={`flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                  className={`flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 shadow-sm hover:shadow-md ${
                     isActive('/') 
-                      ? 'bg-primary-500 text-white shadow-md' 
-                      : 'text-neutral-600 hover:text-primary-600 hover:bg-primary-50'
+                      ? 'bg-primary-500 text-white shadow-lg hover:bg-primary-600' 
+                      : 'text-neutral-700 hover:text-primary-600 hover:bg-primary-50 border border-transparent hover:border-primary-200'
                   }`}
                 >
                   <BarChart3 className="w-4 h-4" />
@@ -51,10 +51,10 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                   <>
                     <Link
                       to="/watchlist"
-                      className={`flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                      className={`flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 shadow-sm hover:shadow-md ${
                         isActive('/watchlist') 
-                          ? 'bg-secondary-500 text-white shadow-md' 
-                          : 'text-neutral-600 hover:text-secondary-600 hover:bg-secondary-50'
+                          ? 'bg-secondary-500 text-white shadow-lg hover:bg-secondary-600' 
+                          : 'text-neutral-700 hover:text-secondary-600 hover:bg-secondary-50 border border-transparent hover:border-secondary-200'
                       }`}
                     >
                       <Star className="w-4 h-4" />
@@ -63,10 +63,10 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                     
                     <Link
                       to="/portfolio"
-                      className={`flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                      className={`flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 shadow-sm hover:shadow-md ${
                         isActive('/portfolio') 
-                          ? 'bg-accent-500 text-white shadow-md' 
-                          : 'text-neutral-600 hover:text-accent-600 hover:bg-accent-50'
+                          ? 'bg-accent-500 text-white shadow-lg hover:bg-accent-600' 
+                          : 'text-neutral-700 hover:text-accent-600 hover:bg-accent-50 border border-transparent hover:border-accent-200'
                       }`}
                     >
                       <Briefcase className="w-4 h-4" />
@@ -80,13 +80,13 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
             <div className="flex items-center space-x-4">
               {user ? (
                 <div className="flex items-center space-x-3">
-                  <div className="flex items-center space-x-2 px-3 py-2 rounded-lg bg-white/60 backdrop-blur-sm border border-white/30 text-sm text-neutral-700">
+                  <div className="flex items-center space-x-2 px-3 py-2 rounded-lg glass-effect border border-white/40 text-sm text-neutral-700 shadow-sm">
                     <User className="w-4 h-4" />
                     <span className="font-medium">{user.email}</span>
                   </div>
                   <button
                     onClick={handleSignOut}
-                    className="flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-medium text-neutral-600 hover:text-danger-600 hover:bg-danger-50 transition-all duration-200"
+                    className="flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-medium text-neutral-700 hover:text-danger-600 hover:bg-danger-50 border border-transparent hover:border-danger-200 transition-all duration-200 shadow-sm hover:shadow-md"
                   >
                     <LogOut className="w-4 h-4" />
                     <span>Déconnexion</span>
@@ -95,7 +95,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
               ) : (
                 <Link
                   to="/auth"
-                  className="bg-primary-500 hover:bg-primary-600 text-white px-6 py-2 rounded-lg text-sm font-medium transition-all duration-200 shadow-md hover:shadow-lg"
+                  className="btn-primary px-6 py-2 rounded-lg text-sm font-semibold"
                 >
                   Connexion
                 </Link>
