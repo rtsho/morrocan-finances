@@ -103,94 +103,95 @@ const Dashboard: React.FC = () => {
         </div>
       </div>
 
-      {/* Asset Search */}
+      {/* Asset Search Section */}
       <div className="animate-slide-up">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-8">
-          <div className="flex items-center space-x-3">
-            <div className="p-2 rounded-xl bg-primary-500 shadow-lg">
-              <BarChart3 className="w-5 h-5 text-white" />
-            </div>
-            <h2 className="text-3xl font-bold text-neutral-900">Valeurs Mobilières</h2>
+        {/* Header */}
+        <div className="flex items-center space-x-3 mb-6">
+          <div className="p-2 rounded-xl bg-primary-500 shadow-lg">
+            <BarChart3 className="w-5 h-5 text-white" />
           </div>
-          
-          {/* Enhanced Search Bar */}
-          <div className="relative group max-w-md w-full lg:w-auto">
-            <div className={`relative glass-effect rounded-xl border-2 transition-all duration-300 shadow-lg ${
-              searchFocused 
-                ? 'border-primary-400 shadow-xl ring-4 ring-primary-100 scale-105' 
-                : 'border-white/40 hover:border-primary-300 hover:shadow-xl'
-            }`}>
-              <div className="flex items-center">
-                <div className={`p-3 rounded-l-xl transition-all duration-300 ${
-                  searchFocused ? 'bg-primary-500 shadow-inner' : 'bg-neutral-100'
-                }`}>
-                  <Search className={`w-5 h-5 transition-colors duration-300 ${
-                    searchFocused ? 'text-white' : 'text-neutral-500'
-                  }`} />
-                </div>
-                
-                <input
-                  type="text"
-                  placeholder="Rechercher une valeur..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  onFocus={() => setSearchFocused(true)}
-                  onBlur={() => setSearchFocused(false)}
-                  className="flex-1 px-4 py-3 bg-transparent text-neutral-900 placeholder-neutral-500 font-medium focus:outline-none"
-                />
-                
-                {searchTerm && (
-                  <button
-                    onClick={() => setSearchTerm('')}
-                    className="p-2 mr-2 rounded-lg text-neutral-400 hover:text-neutral-600 hover:bg-neutral-100 transition-colors duration-200"
-                  >
-                    ×
-                  </button>
-                )}
-                
-                <div className="p-2 mr-2">
-                  <button className="p-2 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-600 transition-colors duration-200 shadow-sm">
-                    <Filter className="w-4 h-4" />
-                  </button>
-                </div>
+          <h2 className="text-3xl font-bold text-neutral-900">Valeurs Mobilières</h2>
+        </div>
+        
+        {/* Full-width Search Bar */}
+        <div className="relative group mb-8">
+          <div className={`relative glass-effect rounded-xl border-2 transition-all duration-300 shadow-lg ${
+            searchFocused 
+              ? 'border-primary-400 shadow-xl ring-4 ring-primary-100 scale-[1.01]' 
+              : 'border-white/40 hover:border-primary-300 hover:shadow-xl'
+          }`}>
+            <div className="flex items-center">
+              <div className={`p-4 rounded-l-xl transition-all duration-300 ${
+                searchFocused ? 'bg-primary-500 shadow-inner' : 'bg-neutral-100'
+              }`}>
+                <Search className={`w-6 h-6 transition-colors duration-300 ${
+                  searchFocused ? 'text-white' : 'text-neutral-500'
+                }`} />
               </div>
               
-              {/* Search results count */}
+              <input
+                type="text"
+                placeholder="Rechercher une valeur..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                onFocus={() => setSearchFocused(true)}
+                onBlur={() => setSearchFocused(false)}
+                className="flex-1 px-6 py-4 bg-transparent text-neutral-900 placeholder-neutral-500 font-medium text-lg focus:outline-none"
+              />
+              
               {searchTerm && (
-                <div className="px-6 pb-3">
-                  <p className="text-sm text-neutral-700 font-medium">
-                    {filteredAssets.length} résultat{filteredAssets.length !== 1 ? 's' : ''} trouvé{filteredAssets.length !== 1 ? 's' : ''}
-                  </p>
-                </div>
+                <button
+                  onClick={() => setSearchTerm('')}
+                  className="p-3 mr-3 rounded-lg text-neutral-400 hover:text-neutral-600 hover:bg-neutral-100 transition-colors duration-200 text-xl font-bold"
+                >
+                  ×
+                </button>
               )}
+              
+              <div className="p-2 mr-3">
+                <button className="p-3 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-600 transition-colors duration-200 shadow-sm">
+                  <Filter className="w-5 h-5" />
+                </button>
+              </div>
             </div>
             
-            {/* Search suggestions */}
-            {searchFocused && !searchTerm && (
-              <div className="absolute top-full left-0 right-0 mt-2 glass-effect rounded-xl border border-white/30 shadow-xl p-4 z-50">
-                <p className="text-sm text-neutral-700 mb-2 font-semibold">Recherche rapide :</p>
-                <div className="flex flex-wrap gap-2">
-                  {['ATW', 'IAM', 'BCP', 'OPCVM'].map((term) => (
-                    <button
-                      key={term}
-                      onClick={() => setSearchTerm(term)}
-                      className="px-3 py-1 bg-primary-50 text-primary-700 rounded-lg text-sm font-semibold hover:bg-primary-100 border border-primary-200 transition-all duration-200 shadow-sm"
-                    >
-                      {term}
-                    </button>
-                  ))}
-                </div>
+            {/* Search results count */}
+            {searchTerm && (
+              <div className="px-6 pb-4">
+                <p className="text-sm text-neutral-700 font-medium">
+                  {filteredAssets.length} résultat{filteredAssets.length !== 1 ? 's' : ''} trouvé{filteredAssets.length !== 1 ? 's' : ''}
+                </p>
               </div>
             )}
           </div>
+          
+          {/* Search suggestions */}
+          {searchFocused && !searchTerm && (
+            <div className="absolute top-full left-0 right-0 mt-2 glass-effect rounded-xl border border-white/30 shadow-xl p-4 z-50">
+              <p className="text-sm text-neutral-700 mb-3 font-semibold">Recherche rapide :</p>
+              <div className="flex flex-wrap gap-2">
+                {['ATW', 'IAM', 'BCP', 'OPCVM'].map((term) => (
+                  <button
+                    key={term}
+                    onClick={() => setSearchTerm(term)}
+                    className="px-4 py-2 bg-primary-50 text-primary-700 rounded-lg text-sm font-semibold hover:bg-primary-100 border border-primary-200 transition-all duration-200 shadow-sm"
+                  >
+                    {term}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
+        {/* Assets Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredAssets.map(asset => (
             <AssetCard key={asset.id} asset={asset} />
           ))}
         </div>
         
+        {/* No results state */}
         {searchTerm && filteredAssets.length === 0 && (
           <div className="text-center py-12">
             <div className="p-4 rounded-2xl bg-neutral-100 w-16 h-16 mx-auto mb-4 flex items-center justify-center shadow-sm">
