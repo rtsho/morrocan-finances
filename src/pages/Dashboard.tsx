@@ -94,7 +94,7 @@ const Dashboard: React.FC = () => {
       {/* Top Gainers */}
       <div className="animate-slide-up mt-24">
         <div className="flex items-center space-x-3 mb-8">
-          <div className="p-2 rounded-xl shadow-lg" style={{ backgroundColor: "#004d28" }}>
+          <div className="p-2 rounded-xl shadow-lg laser-effect" style={{ backgroundColor: "#004d28" }}>
             <TrendingUp className="w-5 h-5 text-white" />
           </div>
           <h2 className="text-3xl font-bold text-neutral-900">Top Gainers</h2>

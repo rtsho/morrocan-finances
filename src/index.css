@@ -66,4 +66,47 @@
   .positive-change {
     @apply text-success-500 font-bold;
   }
+  
+  /* Circular laser spark animation */
+  @keyframes circle-spark {
+    0% {
+      transform: translateX(-50%) translateY(-50%) rotate(0deg) translateX(20px);
+    }
+    100% {
+      transform: translateX(-50%) translateY(-50%) rotate(360deg) translateX(20px);
+    }
+  }
+  
+  .laser-effect {
+    position: relative;
+  }
+  
+  .laser-effect::after {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    right: -8px;
+    bottom: -8px;
+    border-radius: inherit;
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  .laser-effect::before {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform-origin: center;
+    animation: circle-spark 2s infinite linear;
+    box-shadow: 0 0 15px 5px rgba(255, 255, 255, 0.8);
+    filter: blur(2px);
+    z-index: 2;
+  }
 }
