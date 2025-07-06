@@ -48,9 +48,11 @@ const Dashboard: React.FC = () => {
               <Sparkles className="w-8 h-8 text-white" />
             </div>
           </div>
-          <h1 className="text-5xl font-bold gradient-text mb-6">
-            Marchés Financiers Marocains
+          <h1 className="text-5xl font-bold mb-4">
+            <span className="text-primary-700">Marchés Financiers </span>
+            <span style={{ color: "#004d28" }}>Marocains</span>
           </h1>
+          <div className="h-1 w-32 mx-auto rounded-full mb-6" style={{ background: "linear-gradient(to right, #C1512C, #004d28)" }}></div>
           <p className="text-xl text-neutral-700 max-w-3xl mx-auto leading-relaxed">
             Suivez les indices boursiers, les taux d'intérêt et les prix de l'or en temps réel avec une interface moderne et intuitive
           </p>
