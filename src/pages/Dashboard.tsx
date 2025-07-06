@@ -132,7 +132,14 @@ const Dashboard: React.FC = () => {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {topGainers.map(asset => (
-            <AssetCard key={asset.id} asset={asset} />
+            <AssetCard
+              key={asset.id}
+              asset={asset}
+              showBuyButton={true}
+              showDiscussButton={true}
+              onBuy={handleBuy}
+              onDiscuss={handleDiscuss}
+            />
           ))}
         </div>
       </div>
