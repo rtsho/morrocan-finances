@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { BarChart3, Star, Briefcase, LogOut, User } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
+import Threads from './Threads';
 
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user, signOut } = useAuth();
@@ -20,7 +21,15 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-stone-50 to-neutral-100">
+    <div className="min-h-screen relative overflow-hidden">
+      <Threads
+        color={[0.9, 0.3, 0.1]}
+        amplitude={2.0}
+        distance={1.0}
+        enableMouseInteraction={true}
+        className="opacity-70"
+      />
+      <div className="relative z-10 min-h-screen bg-gradient-to-br from-stone-50/80 to-neutral-100/80">
       <nav className="glass-effect shadow-sm border-b border-white/30 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
@@ -108,6 +117,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {children}
       </main>
+      </div>
     </div>
   );
 };
