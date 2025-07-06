@@ -9,6 +9,7 @@ interface MarketCardProps {
   suffix?: string;
   icon: React.ReactNode;
   gradient: string;
+  customBgColor?: string;
 }
 
 const MarketCard: React.FC<MarketCardProps> = ({
@@ -18,7 +19,8 @@ const MarketCard: React.FC<MarketCardProps> = ({
   changePercent,
   suffix,
   icon,
-  gradient
+  gradient,
+  customBgColor
 }) => {
   const isPositive = changePercent ? changePercent > 0 : false;
   const isNegative = changePercent ? changePercent < 0 : false;
@@ -28,7 +30,10 @@ const MarketCard: React.FC<MarketCardProps> = ({
       <div className="relative z-10">
         <div className="flex items-start justify-between gap-4 mb-4">
           <div className="flex items-center space-x-3 min-w-0 flex-1">
-            <div className={`p-3 rounded-xl ${gradient} shadow-lg flex-shrink-0`}>
+            <div
+              className={`p-3 rounded-xl shadow-lg flex-shrink-0 ${!customBgColor ? gradient : ''}`}
+              style={customBgColor ? { backgroundColor: customBgColor } : undefined}
+            >
               {icon}
             </div>
             <div className="min-w-0 flex-1">

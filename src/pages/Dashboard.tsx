@@ -77,6 +77,7 @@ const Dashboard: React.FC = () => {
           suffix="%"
           icon={<BarChart3 className="w-6 h-6 text-white" />}
           gradient="bg-secondary-500"
+          customBgColor="#004d28"
         />
         
         <MarketCard
