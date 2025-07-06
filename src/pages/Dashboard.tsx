@@ -1,7 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { BarChart3, Coins, TrendingUp, Search, Sparkles, Filter } from 'lucide-react';
+import { BarChart3, Coins, TrendingUp, Search, Sparkles, Filter, MessageCircle, Plus } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
 import MarketCard from '../components/MarketCard';
 import AssetCard from '../components/AssetCard';
+import BuyModal from '../components/BuyModal';
+import DiscussModal from '../components/DiscussModal';
 import { mockMarketData, mockAssets } from '../lib/mockData';
 import { MarketData, Asset } from '../types';
 
@@ -10,6 +14,33 @@ const Dashboard: React.FC = () => {
   const [assets, setAssets] = useState<Asset[]>(mockAssets);
   const [searchTerm, setSearchTerm] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
+  
+  // New state and hooks for buy/discuss functionality
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const [selectedAsset, setSelectedAsset] = useState<Asset | null>(null);
+  const [buyModalOpen, setBuyModalOpen] = useState(false);
+  const [discussModalOpen, setDiscussModalOpen] = useState(false);
+  
+  // Handler for Buy button
+  const handleBuy = (asset: Asset) => {
+    if (!user) {
+      // Redirect to auth if not logged in
+      navigate('/auth');
+      return;
+    }
+    
+    // Open buy modal
+    setSelectedAsset(asset);
+    setBuyModalOpen(true);
+  };
+  
+  // Handler for Discuss button
+  const handleDiscuss = (asset: Asset) => {
+    // Open discuss modal
+    setSelectedAsset(asset);
+    setDiscussModalOpen(true);
+  };
 
   useEffect(() => {
     // Simulate real-time updates
@@ -190,7 +221,14 @@ const Dashboard: React.FC = () => {
         {/* Assets Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredAssets.map(asset => (
-            <AssetCard key={asset.id} asset={asset} />
+            <AssetCard
+              key={asset.id}
+              asset={asset}
+              showBuyButton={true}
+              showDiscussButton={true}
+              onBuy={handleBuy}
+              onDiscuss={handleDiscuss}
+            />
           ))}
         </div>
         
@@ -215,6 +253,27 @@ const Dashboard: React.FC = () => {
           </div>
         )}
       </div>
+      
+      {/* Buy Modal */}
+      {buyModalOpen && selectedAsset && (
+        <BuyModal
+          asset={selectedAsset}
+          onClose={() => setBuyModalOpen(false)}
+          onConfirm={(quantity, price) => {
+            // For now, just close the modal
+            console.log(`Buy ${quantity} of ${selectedAsset.symbol} at ${price} MAD`);
+            setBuyModalOpen(false);
+          }}
+        />
+      )}
+      
+      {/* Discuss Modal */}
+      {discussModalOpen && selectedAsset && (
+        <DiscussModal
+          asset={selectedAsset}
+          onClose={() => setDiscussModalOpen(false)}
+        />
+      )}
     </div>
   );
 };

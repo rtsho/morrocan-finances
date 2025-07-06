@@ -1,5 +1,5 @@
 import React from 'react';
-import { Star, Plus, TrendingUp, TrendingDown } from 'lucide-react';
+import { Star, Plus, TrendingUp, TrendingDown, MessageCircle } from 'lucide-react';
 import { Asset } from '../types';
 
 interface AssetCardProps {
@@ -7,7 +7,9 @@ interface AssetCardProps {
   isInWatchlist?: boolean;
   onWatchlistToggle?: (asset: Asset) => void;
   onBuy?: (asset: Asset) => void;
+  onDiscuss?: (asset: Asset) => void;  // New prop
   showBuyButton?: boolean;
+  showDiscussButton?: boolean;  // New prop
 }
 
 const AssetCard: React.FC<AssetCardProps> = ({
@@ -15,7 +17,9 @@ const AssetCard: React.FC<AssetCardProps> = ({
   isInWatchlist,
   onWatchlistToggle,
   onBuy,
-  showBuyButton = false
+  onDiscuss,
+  showBuyButton = false,
+  showDiscussButton = false
 }) => {
   const isPositive = asset.changePercent > 0;
   const isNegative = asset.changePercent < 0;
@@ -60,9 +64,19 @@ const AssetCard: React.FC<AssetCardProps> = ({
             {showBuyButton && onBuy && (
               <button
                 onClick={() => onBuy(asset)}
-                className="p-2 rounded-xl bg-secondary-500 border-2 border-secondary-500 text-white hover:bg-secondary-600 hover:border-secondary-600 transition-all duration-200 shadow-sm hover:shadow-md"
+                className="p-2 rounded-xl bg-success-50 border-2 border-success-200 text-success-600 hover:bg-success-100 hover:border-success-300 transition-all duration-200 shadow-sm hover:shadow-md"
               >
                 <Plus className="w-4 h-4" />
+              </button>
+            )}
+            
+            {/* New Discuss button */}
+            {showDiscussButton && onDiscuss && (
+              <button
+                onClick={() => onDiscuss(asset)}
+                className="p-2 rounded-xl bg-primary-50 border-2 border-primary-200 text-primary-600 hover:bg-primary-100 hover:border-primary-300 transition-all duration-200 shadow-sm hover:shadow-md"
+              >
+                <MessageCircle className="w-4 h-4" />
               </button>
             )}
           </div>

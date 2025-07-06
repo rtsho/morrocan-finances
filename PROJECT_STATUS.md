@@ -14,10 +14,13 @@ InvestMaroc is a modern web application designed to track and analyze Moroccan f
   - Gold price in MAD with change tracking
   - Top gainers section
 
-- **Asset Exploration**: 
+- **Asset Exploration**:
   - Comprehensive listing of Moroccan stocks and OPCVMs
   - Advanced search functionality with suggestions
   - Detailed asset cards showing price, change, and sector information
+  - Planned interactive features for each asset card:
+    - "Buy" button for quick portfolio additions
+    - "Discuss" button for community engagement around specific assets
 
 - **User Authentication**: 
   - Complete login/registration system
@@ -108,6 +111,9 @@ The planned schema includes:
   - Enhanced portfolio analytics and performance tracking
   - Social features for sharing investment ideas
   - Mobile app version
+  - **Upcoming Features**:
+    - "Buy" button in each asset card to quickly add stocks to portfolio
+    - "Discuss" button in asset cards to enable community discussions about specific stocks
 
 - **Technical Notes**:
   - WebGL background effects (Threads component) provide visual interest while maintaining performance
