@@ -38,7 +38,7 @@ const Dashboard: React.FC = () => {
     .slice(0, 3);
 
   return (
-    <div className="space-y-12 animate-fade-in">
+    <div className="space-y-20 animate-fade-in">
       {/* Hero Section */}
       <div className="text-center relative">
         <div className="absolute inset-0 bg-gradient-to-r from-primary-500/8 to-secondary-500/8 rounded-3xl blur-3xl"></div>
@@ -60,7 +60,7 @@ const Dashboard: React.FC = () => {
       </div>
 
       {/* Market Overview */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
         <MarketCard
           title="Indice MASI"
           value={marketData.masi.value.toLocaleString('fr-FR', { maximumFractionDigits: 2 })}
@@ -92,9 +92,9 @@ const Dashboard: React.FC = () => {
       </div>
 
       {/* Top Gainers */}
-      <div className="animate-slide-up">
+      <div className="animate-slide-up mt-24">
         <div className="flex items-center space-x-3 mb-8">
-          <div className="p-2 rounded-xl bg-success-500 shadow-lg">
+          <div className="p-2 rounded-xl shadow-lg" style={{ backgroundColor: "#004d28" }}>
             <TrendingUp className="w-5 h-5 text-white" />
           </div>
           <h2 className="text-3xl font-bold text-neutral-900">Top Gainers</h2>
