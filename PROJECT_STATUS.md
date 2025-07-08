@@ -1,6 +1,7 @@
 # Project Status: InvestMaroc
 
 *Date: July 6, 2025*
+*Last Updated: July 6, 2025*
 
 ## 1. Main Goal of the Project
 
@@ -18,9 +19,9 @@ InvestMaroc is a modern web application designed to track and analyze Moroccan f
   - Comprehensive listing of Moroccan stocks and OPCVMs
   - Advanced search functionality with suggestions
   - Detailed asset cards showing price, change, and sector information
-  - Planned interactive features for each asset card:
-    - "Buy" button for quick portfolio additions
-    - "Discuss" button for community engagement around specific assets
+  - Interactive features for each asset card:
+    - "Buy" button for quick portfolio additions (implemented)
+    - "Discuss" button for community engagement around specific assets (implemented)
 
 - **User Authentication**: 
   - Complete login/registration system
@@ -70,7 +71,9 @@ InvestMaroc is a modern web application designed to track and analyze Moroccan f
 
 - **Components**:
   - `MarketCard.tsx`: Display market indicators with change tracking
-  - `AssetCard.tsx`: Display individual stock/OPCVM information
+  - `AssetCard.tsx`: Display individual stock/OPCVM information with Buy and Discuss buttons
+  - `BuyModal.tsx`: Modal for simulating stock purchases
+  - `DiscussModal.tsx`: Modal for community discussions about specific assets
   - `ProtectedRoute.tsx`: Route guard for authenticated sections
   - `Threads.tsx`: WebGL-based background visual effect
   - `ShinyText.tsx`: Animated text effect component
@@ -112,8 +115,8 @@ The planned schema includes:
   - Social features for sharing investment ideas
   - Mobile app version
   - **Upcoming Features**:
-    - "Buy" button in each asset card to quickly add stocks to portfolio
-    - "Discuss" button in asset cards to enable community discussions about specific stocks
+    - Backend integration for Buy and Discuss functionality
+    - User profile customization
 
 - **Technical Notes**:
   - WebGL background effects (Threads component) provide visual interest while maintaining performance
@@ -121,3 +124,52 @@ The planned schema includes:
   - The application is structured to easily transition from mock data to real API data
 
 This project represents a modern, visually appealing approach to financial market tracking specifically tailored to the Moroccan market, with a focus on user experience and interactive design.
+
+## 7. Recent Updates
+
+### July 6, 2025 - Interactive Asset Card Features Implementation
+
+#### Features Added
+- Added Buy and Discuss buttons to all asset cards in both the main "Valeurs Mobilières" section and the "Top Gainers" section
+- Implemented Buy modal with quantity and price inputs, total cost calculation
+- Implemented Discuss modal with mock comments and the ability to add new comments
+
+#### Approach Taken
+- Followed a UI-first approach, implementing the visual components before backend integration
+- Used existing color palette for consistency, specifically the success color palette for the Buy button
+- Created reusable modal components that can be easily connected to backend services in the future
+- Ensured consistent UI across all asset cards in the application
+
+#### Files Changed
+1. `src/components/AssetCard.tsx`:
+   - Added new props for Discuss functionality
+   - Added Discuss button UI
+   - Updated Buy button styling to use softer green from success palette
+
+2. `src/components/BuyModal.tsx` (new file):
+   - Created modal for simulating stock purchases
+   - Implemented quantity and price inputs with validation
+   - Added total cost calculation
+
+3. `src/components/DiscussModal.tsx` (new file):
+   - Created modal for asset discussions
+   - Added mock comments display
+   - Implemented form for adding new comments
+
+4. `src/pages/Dashboard.tsx`:
+   - Added state for modals and selected asset
+   - Added handlers for Buy and Discuss buttons
+   - Updated AssetCard usage in both "Valeurs Mobilières" and "Top Gainers" sections
+
+#### Summary of Changes
+The implementation focused on enhancing user interaction by adding Buy and Discuss functionality to asset cards. The Buy button uses a soft green color from the success palette for visual consistency, while the Discuss button uses the primary color palette. Both modals are fully functional from a UI perspective, with the Buy modal calculating total costs and the Discuss modal allowing users to add comments (stored in local state only for now).
+
+#### What Remains to Be Done
+- Backend integration for the Buy functionality:
+  - Create portfolio_holdings table in Supabase
+  - Implement service functions for adding holdings
+- Backend integration for the Discuss functionality:
+  - Create asset_comments table in Supabase
+  - Implement service functions for fetching and adding comments
+- Add loading states and error handling
+- Implement real-time updates for comments using Supabase subscriptions
