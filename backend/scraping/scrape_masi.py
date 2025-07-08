@@ -1,6 +1,7 @@
 # backend/scrape_masi.py
 
 import asyncio
+import random
 import re
 from typing import List, Coroutine, Any
 
@@ -89,7 +90,7 @@ class MasiScraper:
         """
         try:
             # Remove thousands separators (commas, spaces) and convert comma decimal to period
-            value_str = re.sub(r"[,\s]", "", raw_data).replace(",", ".")
+            value_str = re.sub(r"[\s,]", "", raw_data)
             # Extract the first valid floating-point number from the string
             match = re.search(r"(\d+\.?\d*)", value_str)
             if match:
@@ -101,44 +102,28 @@ class MasiScraper:
 
 async def get_masi_value() -> tuple[str, float] | None:
     """
-    Runs multiple scrapers concurrently and returns the result from the first
-    one to finish successfully.
-    
+    Selects a random scraper from the configuration and attempts to scrape
+    the MASI value.
+
     Returns:
-        A tuple containing the source name and the scraped value, or None.
+        A tuple containing the source name and the scraped value, or None if
+        the randomly selected scraper fails.
     """
-    scrapers = [MasiScraper(**config) for config in SCRAPER_CONFIGS]
-    tasks: List[Coroutine[Any, Any, tuple[str, float] | None]] = [s.scrape() for s in scrapers]
+    # Select a random scraper configuration
+    random_config = random.choice(SCRAPER_CONFIGS)
+    
+    print(f"Randomly selected scraper: {random_config['name']}")
+    
+    # Instantiate and run the selected scraper
+    scraper = MasiScraper(**random_config)
+    result = await scraper.scrape()
 
-    # Create asyncio tasks
-    pending_tasks = [asyncio.create_task(task) for task in tasks]
-
-    while pending_tasks:
-        # Wait for the first task to complete
-        done, pending = await asyncio.wait(
-            pending_tasks, return_when=asyncio.FIRST_COMPLETED
-        )
-
-        for task in done:
-            result = task.result()
-            if result is not None:
-                print(f"\n✅ Success! Got result: {result}. Cancelling other scrapers...")
-
-                # Cancel the remaining pending tasks
-                for pending_task in pending:
-                    pending_task.cancel()
-                
-                # Ensure all tasks are cancelled before returning
-                if pending:
-                    await asyncio.gather(*pending, return_exceptions=True)
-
-                return result
-
-        # If the completed tasks didn't return a value, update the list of pending tasks
-        pending_tasks = list(pending)
-
-    print("\n❌ All scrapers failed to retrieve the MASI value.")
-    return None
+    if result:
+        print(f"\n✅ Success! Got result from {random_config['name']}: {result}")
+        return result
+    else:
+        print(f"\n❌ Scraper {random_config['name']} failed to retrieve the MASI value.")
+        return None
 
 
 if __name__ == "__main__":

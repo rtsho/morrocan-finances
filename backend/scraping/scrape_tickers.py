@@ -1,6 +1,7 @@
 # backend/scraping/scrape_tickers.py
 
 import asyncio
+import random
 import re
 from typing import List, Coroutine, Any, Dict
 
@@ -47,7 +48,7 @@ class TickerListScraper:
         print(f"[{self.name}] Starting scraper for {self.url}...")
         try:
             async with async_playwright() as p:
-                browser = await p.chromium.launch(headless=False)
+                browser = await p.chromium.launch(headless=True)
                 page = await browser.new_page()
                 await page.goto(self.url, timeout=15000)
 
@@ -108,33 +109,27 @@ class TickerListScraper:
 
 async def get_ticker_list() -> tuple[str, list[dict[str, str | float]]] | None:
     """
-    Runs multiple scrapers concurrently and returns the result from the first
-    one to finish successfully.
+    Selects a random scraper from the configuration and attempts to scrape the ticker list.
     """
-    scrapers = [TickerListScraper(**config) for config in SCRAPER_CONFIGS]
-    tasks: List[Coroutine[Any, Any, tuple[str, list[dict[str, str | float]]] | None]] = [s.scrape() for s in scrapers]
+    if not SCRAPER_CONFIGS:
+        print("\n❌ No scrapers configured.")
+        return None
 
-    pending_tasks = [asyncio.create_task(task) for task in tasks]
+    # Select a random scraper configuration
+    random_config = random.choice(SCRAPER_CONFIGS)
+    
+    print(f"Randomly selected scraper: {random_config['name']}")
 
-    while pending_tasks:
-        done, pending = await asyncio.wait(
-            pending_tasks, return_when=asyncio.FIRST_COMPLETED
-        )
+    # Instantiate and run the selected scraper
+    scraper = TickerListScraper(**random_config)
+    result = await scraper.scrape()
 
-        for task in done:
-            result = task.result()
-            if result and result[1]: # Check if data is not empty
-                print(f"\n✅ Success! Got result from {result[0]}. Cancelling other scrapers...")
-                for pending_task in pending:
-                    pending_task.cancel()
-                if pending:
-                    await asyncio.gather(*pending, return_exceptions=True)
-                return result
-
-        pending_tasks = list(pending)
-
-    print("\n❌ All scrapers failed to retrieve the ticker list.")
-    return None
+    if result and result[1]:
+        print(f"\n✅ Success! Got result from {random_config['name']}.")
+        return result
+    else:
+        print(f"\n❌ Scraper {random_config['name']} failed to retrieve the ticker list.")
+        return None
 
 
 if __name__ == "__main__":
