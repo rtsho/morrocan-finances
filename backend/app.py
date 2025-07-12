@@ -1,7 +1,7 @@
-# backend/main.py
+# backend/app.py
 
 from fastapi import FastAPI, HTTPException
-from scraping.getters import get_latest_ticker_value
+from scraping.database import get_latest_ticker_value, get_top_gainers, get_bottom_gainers
 
 # --- FastAPI App Initialization ---
 app = FastAPI(
@@ -47,3 +47,61 @@ def get_ticker(ticker_symbol: str):
         "source": data.get("source"),
         "retrieved_at": data.get("created_at"),
     }
+
+@app.get("/top-gainers", tags=["Market Data"])
+async def get_top_gainers_endpoint(limit: int = 10):
+    """
+    Retrieve the top stocks with the highest percentage gain.
+    
+    - **limit**: Number of records to return (default: 10)
+    """
+    result = await get_top_gainers(limit)
+    
+    if not result or not result["data"]:
+        raise HTTPException(
+            status_code=404,
+            detail="No top gainers data found",
+        )
+        
+    return {
+        "count": len(result["data"]),
+        "data": result["data"],
+        "formatted_results": result["formatted_results"]
+    }
+
+@app.get("/bottom-performers", tags=["Market Data"])
+async def get_bottom_performers_endpoint(limit: int = 10):
+    """
+    Retrieve the stocks with the lowest percentage gain (biggest losers).
+    
+    - **limit**: Number of records to return (default: 10)
+    """
+    result = await get_bottom_gainers(limit)
+    
+    if not result or not result["data"]:
+        raise HTTPException(
+            status_code=404,
+            detail="No bottom performers data found",
+        )
+        
+    return {
+        "count": len(result["data"]),
+        "data": result["data"],
+        "formatted_results": result["formatted_results"]
+    }
+
+
+# --- Main Entry Point ---
+if __name__ == "__main__":
+    import uvicorn
+    
+    print("Starting Moroccan Finances API server...")
+    print("Documentation available at: http://localhost:8000/docs")
+    
+    uvicorn.run(
+        "app:app",
+        host="0.0.0.0",
+        port=8000,
+        reload=False,
+        log_level="info"
+    )
