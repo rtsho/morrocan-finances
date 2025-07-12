@@ -11,9 +11,9 @@ load_dotenv()
 # Add the parent directory to the Python path to allow module imports
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from scraping.scrape_masi import get_masi_value
-from scraping.scrape_tickers import get_ticker_list
-from scraping.database import insert_masi_value, insert_ticker_values
+from scraping.scrape_single_value import get_value
+from scraping.scrape_table import get_values
+from scraping.database import insert_value, insert_values
 
 # --- Configuration ---
 SCRAPE_INTERVAL_MINUTES = int(os.environ.get("SCRAPE_INTERVAL_MINUTES", 5))
@@ -27,27 +27,42 @@ async def main_loop():
         print("--- Starting new scraping cycle ---")
 
         # 1. Scrape MASI value and insert into the database
-        masi_result = await get_masi_value()
+        masi_result = await get_value('MASI')
         if masi_result:
             source, value = masi_result
-            print(f"Successfully scraped MASI value: {value} from {source}")
-            insert_masi_value(value, source)
+            print(f"Successfully scraped MASI value: {value} from {source}.\n")
+            insert_value('MASI', value, source)
         else:
-            print("Failed to scrape MASI value in this cycle.")
+            print("Failed to scrape MASI value.\n")
 
-        # Add a small delay between scraping tasks to be polite to the servers
-        await asyncio.sleep(10)
+        # 2. Scrape GOLD value and insert into the database
+        gold_result = await get_value('GOLD')
+        if gold_result:
+            source, value = gold_result
+            print(f"Successfully scraped GOLD value: {value} from {source}\n.")
+            insert_value('GOLD', value, source)
+        else:
+            print("Failed to scrape MASI value\n.")
 
-        # 2. Scrape Ticker values and insert into the database
-        tickers_result = await get_ticker_list()
+        # 2. Scrape BAM rate value and insert into the database
+        gold_result = await get_value('BAM')
+        if gold_result:
+            source, value = gold_result
+            print(f"Successfully scraped BAM value: {value} from {source}.\n")
+            insert_value('BAM', value, source)
+        else:
+            print("Failed to scrape MASI value.\n")
+        
+        # 3. Scrape Ticker values and insert into the database
+        tickers_result = await get_values('TICKERS')
         if tickers_result:
             source, values = tickers_result
-            print(f"Successfully scraped {len(values)} tickers from {source}")
-            insert_ticker_values(values, source)
+            print(f"Successfully scraped {len(values)} tickers from {source}.\n")
+            insert_values(values, source)
         else:
-            print("Failed to scrape ticker values in this cycle.")
+            print("Failed to scrape ticker values.\n")
 
-        print(f"--- Cycle finished. Waiting for {SCRAPE_INTERVAL_MINUTES} minutes... ---")
+        print(f"--- Cycle finished. Waiting for {SCRAPE_INTERVAL_MINUTES} minutes... ---\n")
         await asyncio.sleep(SCRAPE_INTERVAL_MINUTES * 60)
 
 

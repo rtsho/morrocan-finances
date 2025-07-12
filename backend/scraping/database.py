@@ -14,7 +14,7 @@ if not SUPABASE_URL or not SUPABASE_KEY:
 
 supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
 
-def insert_masi_value(value: float, source: str):
+def insert_value(label: str, value: float, source: str):
     """
     Inserts the scraped MASI value into the Supabase table.
 
@@ -24,7 +24,7 @@ def insert_masi_value(value: float, source: str):
     """
     try:
         data, count = supabase.table('market_data').insert({
-            "ticker_symbol": "MASI",
+            "ticker_symbol": label,
             "value": value,
             "source": source
         }).execute()
@@ -36,7 +36,7 @@ def insert_masi_value(value: float, source: str):
         print(f"Error inserting data into Supabase: {e}")
         return None
 
-def insert_ticker_values(values: List[Dict[str, Any]], source: str):
+def insert_values(values: List[Dict[str, Any]], source: str):
     """
     Inserts a list of scraped ticker values into the Supabase table.
 

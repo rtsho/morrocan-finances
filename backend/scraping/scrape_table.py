@@ -7,21 +7,10 @@ from typing import List, Coroutine, Any, Dict
 
 from playwright.async_api import async_playwright, TimeoutError as PlaywrightTimeoutError
 
-# --- Configuration ---
-# Add the configurations for each scraper here
-SCRAPER_CONFIGS = [
-    {
-        "name": "CIH-Bank",
-        "url": "https://ebourse.cihbank.ma/bourse/vuemarche/STOCK/CASSTOCK",
-        "table_selector": "table#instrument-search-table-STOCK",
-        "row_selector": "tbody > tr",
-        "ticker_selector": "td.longName > a",
-        "value_selector": "td.lastPrice"
-    }
-]
+from .configs import SCRAPER_CONFIGS
 
 
-class TickerListScraper:
+class ScrapeTable:
     """
     A web scraper to fetch a list of ticker values from a given URL.
     """
@@ -107,7 +96,7 @@ class TickerListScraper:
             return None
 
 
-async def get_ticker_list() -> tuple[str, list[dict[str, str | float]]] | None:
+async def get_values(which: str) -> tuple[str, list[dict[str, str | float]]] | None:
     """
     Selects a random scraper from the configuration and attempts to scrape the ticker list.
     """
@@ -116,12 +105,12 @@ async def get_ticker_list() -> tuple[str, list[dict[str, str | float]]] | None:
         return None
 
     # Select a random scraper configuration
-    random_config = random.choice(SCRAPER_CONFIGS)
+    random_config = random.choice(SCRAPER_CONFIGS[which])
     
     print(f"Randomly selected scraper: {random_config['name']}")
 
     # Instantiate and run the selected scraper
-    scraper = TickerListScraper(**random_config)
+    scraper = ScrapeTable(**random_config)
     result = await scraper.scrape()
 
     if result and result[1]:
@@ -137,7 +126,7 @@ if __name__ == "__main__":
     print("NOTE: This requires Playwright. If not installed, run:")
     print("pip install playwright && playwright install\n")
 
-    final_result = asyncio.run(get_ticker_list())
+    final_result = asyncio.run(get_values('TICKERS'))
 
     if final_result:
         source, data = final_result

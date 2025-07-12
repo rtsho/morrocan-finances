@@ -7,23 +7,9 @@ from typing import List, Coroutine, Any
 
 from playwright.async_api import async_playwright, TimeoutError as PlaywrightTimeoutError
 
-# --- Configuration ---
-# Add the configurations for each scraper here
-SCRAPER_CONFIGS = [
-    {
-        "name": "TradingView",
-        "url": "https://www.tradingview.com/symbols/CSEMA-MASI/",
-        "selector": "div.js-symbol-header-ticker > div:first-child > div:first-child > span:first-child > span:first-child",
-    },
-    {
-        "name": "Investing.com",
-        "url": "https://ca.investing.com/indices/masi",
-        "selector": "div.min-w-0 > div:first-child > div:nth-child(3) > div:first-child > div:first-child > div:first-child"
-    }
-]
+from .configs import SCRAPER_CONFIGS
 
-
-class MasiScraper:
+class ScrapeSingleValue:
     """
     A web scraper to fetch the MASI index value from a given URL.
     """
@@ -100,7 +86,7 @@ class MasiScraper:
             return None
 
 
-async def get_masi_value() -> tuple[str, float] | None:
+async def get_value(which: str) -> tuple[str, float] | None:
     """
     Selects a random scraper from the configuration and attempts to scrape
     the MASI value.
@@ -110,12 +96,12 @@ async def get_masi_value() -> tuple[str, float] | None:
         the randomly selected scraper fails.
     """
     # Select a random scraper configuration
-    random_config = random.choice(SCRAPER_CONFIGS)
+    random_config = random.choice(SCRAPER_CONFIGS[which])
     
     print(f"Randomly selected scraper: {random_config['name']}")
     
     # Instantiate and run the selected scraper
-    scraper = MasiScraper(**random_config)
+    scraper = ScrapeSingleValue(**random_config)
     result = await scraper.scrape()
 
     if result:
@@ -126,12 +112,61 @@ async def get_masi_value() -> tuple[str, float] | None:
         return None
 
 
+async def get_value_resilient(which: str) -> tuple[str, float] | None:
+    """
+    Tries multiple scrapers from the configuration until one succeeds or all fail.
+    
+    This function is more resilient than get_value as it will try all available
+    scrapers for the given type instead of just one random scraper.
+    
+    Args:
+        which (str): The type of value to scrape (e.g., 'MASI').
+        
+    Returns:
+        A tuple containing the source name and the scraped value, or None if
+        all scrapers fail.
+    """
+    # Make a copy of the scraper configurations to avoid modifying the original
+    configs_copy = SCRAPER_CONFIGS[which].copy()
+    
+    print(f"Starting resilient scraping for {which} with {len(configs_copy)} scrapers")
+    
+    # Try scrapers until one succeeds or we run out of options
+    while configs_copy:
+        # Pop a random configuration
+        random_index = random.randrange(len(configs_copy))
+        config = configs_copy.pop(random_index)
+        
+        print(f"Trying scraper: {config['name']} ({len(configs_copy)} remaining)")
+        
+        # Instantiate and run the selected scraper
+        scraper = ScrapeSingleValue(**config)
+        result = await scraper.scrape()
+        
+        if result:
+            print(f"\n✅ Success! Got result from {config['name']}: {result}")
+            return result
+        else:
+            print(f"\n❌ Scraper {config['name']} failed to retrieve the value.")
+    
+    print(f"\n❌ All scrapers failed to retrieve the {which} value.")
+    return None
+
+
 if __name__ == "__main__":
     print("--- Starting MASI Index Scraper ---")
     print("NOTE: This requires Playwright. If not installed, run:")
     print("pip install playwright && playwright install\n")
 
-    final_result = asyncio.run(get_masi_value())
+    # Choose which function to use
+    use_resilient = True
+    
+    if use_resilient:
+        print("Using resilient scraping method (will try multiple scrapers)")
+        final_result = asyncio.run(get_value_resilient('MASI'))
+    else:
+        print("Using single scraper method (will try only one random scraper)")
+        final_result = asyncio.run(get_value('MASI'))
 
     if final_result:
         source, value = final_result
