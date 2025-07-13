@@ -178,6 +178,8 @@ async def get_top_gainers(limit=10):
     try:
         response = supabase.table('ticker_percentage_gain') \
             .select('ticker_symbol, latest_value, previous_day_value, percentage_gain') \
+            .neq('ticker_symbol', 'MASI') \
+            .neq('ticker_symbol', 'BAM') \
             .filter('latest_value', 'not.is', 'null') \
             .filter('previous_day_value', 'not.is', 'null') \
             .order('percentage_gain', desc=True) \

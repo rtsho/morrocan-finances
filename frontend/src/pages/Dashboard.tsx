@@ -12,6 +12,7 @@ import { MarketData, Asset } from '../types';
 const Dashboard: React.FC = () => {
   const [marketData, setMarketData] = useState<MarketData>(mockMarketData);
   const [assets, setAssets] = useState<Asset[]>(mockAssets);
+  const [topGainers, setTopGainers] = useState<Asset[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
   
@@ -43,6 +44,31 @@ const Dashboard: React.FC = () => {
   };
 
   useEffect(() => {
+    const fetchTopGainers = async () => {
+      try {
+        const response = await fetch('http://localhost:8000/top-gainers');
+        if (!response.ok) {
+          throw new Error('Network response was not ok');
+        }
+        const result = await response.json();
+        const formattedAssets: Asset[] = result.data.map((gainer: any) => ({
+          id: gainer.ticker_symbol,
+          symbol: gainer.ticker_symbol,
+          name: gainer.ticker_symbol,
+          price: gainer.latest_value,
+          change: gainer.latest_value - gainer.previous_day_value,
+          changePercent: gainer.percentage_gain,
+          type: 'stock',
+          lastUpdated: new Date().toISOString(),
+        }));
+        setTopGainers(formattedAssets);
+      } catch (error) {
+        console.error('Failed to fetch top gainers:', error);
+      }
+    };
+
+    fetchTopGainers();
+
     // Simulate real-time updates
     const interval = setInterval(() => {
       setMarketData(prev => ({
@@ -62,11 +88,6 @@ const Dashboard: React.FC = () => {
     asset.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
     asset.symbol.toLowerCase().includes(searchTerm.toLowerCase())
   );
-
-  const topGainers = assets
-    .filter(asset => asset.changePercent > 0)
-    .sort((a, b) => b.changePercent - a.changePercent)
-    .slice(0, 3);
 
   return (
     <div className="space-y-20 animate-fade-in">
