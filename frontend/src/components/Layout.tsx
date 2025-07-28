@@ -15,6 +15,8 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       navigate('/');
     } catch (error) {
       console.error('Error signing out:', error);
+      // Still navigate even if there's an error
+      navigate('/');
     }
   };
 

@@ -20,13 +20,40 @@ const Auth: React.FC = () => {
 
     try {
       if (isLogin) {
-        await signIn(email, password);
+        const { error } = await signIn(email, password);
+        if (error) {
+          throw error;
+        }
+        navigate('/');
       } else {
-        await signUp(email, password);
+        const { error } = await signUp(email, password);
+        if (error) {
+          throw error;
+        }
+        // Show success message for sign up
+        setError('');
+        alert('Compte créé avec succès! Vous pouvez maintenant vous connecter.');
+        setIsLogin(true);
       }
-      navigate('/watchlist');
     } catch (err: any) {
-      setError(err.message || 'Une erreur est survenue');
+      console.error('Auth error:', err);
+      
+      // Handle specific error messages
+      let errorMessage = 'Une erreur est survenue';
+      
+      if (err.message?.includes('Invalid login credentials')) {
+        errorMessage = 'Email ou mot de passe incorrect';
+      } else if (err.message?.includes('User already registered')) {
+        errorMessage = 'Un compte existe déjà avec cet email';
+      } else if (err.message?.includes('Password should be at least')) {
+        errorMessage = 'Le mot de passe doit contenir au moins 6 caractères';
+      } else if (err.message?.includes('Unable to validate email address')) {
+        errorMessage = 'Adresse email invalide';
+      } else if (err.message) {
+        errorMessage = err.message;
+      }
+      
+      setError(errorMessage);
     } finally {
       setLoading(false);
     }
