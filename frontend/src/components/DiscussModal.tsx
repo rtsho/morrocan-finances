@@ -43,7 +43,7 @@ const DiscussModal: React.FC<DiscussModalProps> = ({ asset, onClose }) => {
     }
   };
   
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newComment.trim()) return;
     
