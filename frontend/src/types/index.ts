@@ -52,3 +52,21 @@ export interface PortfolioHolding {
   purchase_date: string;
   asset: Asset;
 }
+
+export interface UserProfile {
+  id: string;
+  email: string;
+  display_name: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface TickerComment {
+  id: string;
+  ticker_symbol: string;
+  user_id: string;
+  content: string;
+  created_at: string;
+  updated_at: string;
+  user_profile: UserProfile;
+}
