@@ -9,7 +9,7 @@ export const commentService = {
         .from('ticker_comments')
         .select(`
           *,
-          user_profile:user_profiles(*)
+          user_profiles(*)
         `)
         .eq('ticker_symbol', tickerSymbol.toUpperCase())
         .order('created_at', { ascending: false });
@@ -37,7 +37,7 @@ export const commentService = {
         })
         .select(`
           *,
-          user_profile:user_profiles(*)
+          user_profiles(*)
         `)
         .single();
 
@@ -61,7 +61,7 @@ export const commentService = {
         .eq('id', commentId)
         .select(`
           *,
-          user_profile:user_profiles(*)
+          user_profiles(*)
         `)
         .single();
 

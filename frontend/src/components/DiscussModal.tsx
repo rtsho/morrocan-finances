@@ -132,7 +132,7 @@ const DiscussModal: React.FC<DiscussModalProps> = ({ asset, onClose }) => {
                 <div className="flex justify-between items-start mb-2">
                   <div className="flex items-center space-x-2">
                     <span className="font-semibold text-neutral-900">
-                      {comment.user_profile.display_name || comment.user_profile.email.split('@')[0]}
+                      {comment.user_profiles.display_name || comment.user_profiles.email.split('@')[0]}
                     </span>
                     {comment.user_id === user?.id && (
                       <span className="text-xs bg-primary-100 text-primary-700 px-2 py-1 rounded-full">

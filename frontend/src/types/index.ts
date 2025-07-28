@@ -68,5 +68,5 @@ export interface TickerComment {
   content: string;
   created_at: string;
   updated_at: string;
-  user_profile: UserProfile;
+  user_profiles: UserProfile;
 }
