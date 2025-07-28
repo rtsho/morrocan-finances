@@ -24,13 +24,13 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
   return (
     <div className="min-h-screen relative overflow-hidden">
-      <Threads
+      {/* <Threads
         color={[0.9, 0.3, 0.1]}
         amplitude={2.0}
         distance={1.0}
         enableMouseInteraction={true}
         className="opacity-70"
-      />
+      /> */}
       <div className="relative z-10 min-h-screen bg-gradient-to-br from-stone-50/80 to-neutral-100/80">
       <nav className="glass-effect shadow-sm border-b border-white/30 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
