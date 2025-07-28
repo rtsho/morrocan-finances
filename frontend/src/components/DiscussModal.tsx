@@ -49,9 +49,9 @@ const DiscussModal: React.FC<DiscussModalProps> = ({ asset, onClose }) => {
     
     try {
       setSubmitting(true);
-      await commentService.addComment(asset.symbol, newComment);
+      const newCommentData = await commentService.addComment(asset.symbol, newComment);
+      setComments(prevComments => [newCommentData, ...prevComments]);
       setNewComment('');
-      // Comments will be updated via real-time subscription
     } catch (error) {
       console.error('Failed to add comment:', error);
       alert('Erreur lors de l\'ajout du commentaire');
