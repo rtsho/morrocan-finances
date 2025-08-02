@@ -8,6 +8,7 @@ import BuyModal from '../components/BuyModal';
 import DiscussModal from '../components/DiscussModal';
 import { mockMarketData, mockAssets } from '../lib/mockData';
 import { MarketData, Asset } from '../types';
+import { fetchFromApi } from '../lib/api';
 
 const Dashboard: React.FC = () => {
   const [marketData, setMarketData] = useState<MarketData>(mockMarketData);
@@ -46,11 +47,7 @@ const Dashboard: React.FC = () => {
   useEffect(() => {
     const fetchTopGainers = async () => {
       try {
-        const response = await fetch('http://localhost:8000/top-gainers');
-        if (!response.ok) {
-          throw new Error('Network response was not ok');
-        }
-        const result = await response.json();
+        const result = await fetchFromApi('top-gainers');
         const formattedAssets: Asset[] = result.data.map((gainer: any) => ({
           id: gainer.ticker_symbol,
           symbol: gainer.ticker_symbol,

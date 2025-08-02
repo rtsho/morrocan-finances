@@ -1,17 +1,14 @@
-# Use an official Python runtime as a parent image
-FROM python:3.11-slim
+FROM python:3.12 AS builder
 
-# Set the working directory in the container
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
 WORKDIR /app
 
-# Copy the backend directory contents into the container at /app
-COPY backend/ /app/
-
-# Install any needed packages specified in requirements.txt
-RUN pip install --no-cache-dir -r requirements.txt
-
-# Install Playwright browsers
-RUN playwright install
-
-# Command to run the application
-CMD ["python", "main.py"]
+RUN python -m venv .venv
+COPY pyproject.toml ./
+RUN .venv/bin/pip install .
+FROM python:3.12-slim
+WORKDIR /app
+COPY --from=builder /app/.venv .venv/
+COPY . .
+CMD ["/app/.venv/bin/fastapi", "run"]

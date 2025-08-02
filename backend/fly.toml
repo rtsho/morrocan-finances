@@ -1,15 +1,22 @@
-# fly.toml file generated for moroccan-finances-backend
+# fly.toml app configuration file generated for moroccan-finances on 2025-08-02T16:11:10-04:00
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
 
-app = "moroccan-finances-backend"
-primary_region = "ams" # Amsterdam, feel free to change
+app = 'moroccan-finances'
+primary_region = 'yyz'
 
 [build]
-  dockerfile = "Dockerfile"
 
 [http_service]
-  internal_port = 8080
+  internal_port = 8000
   force_https = true
-  auto_stop_machines = false # Keep the machine running
+  auto_stop_machines = 'stop'
   auto_start_machines = true
-  min_machines_running = 1
-  processes = ["app"]
+  min_machines_running = 0
+  processes = ['app']
+
+[[vm]]
+  memory = '1gb'
+  cpu_kind = 'shared'
+  cpus = 1
